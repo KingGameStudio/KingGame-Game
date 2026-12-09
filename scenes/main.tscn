@@ -1,0 +1,980 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scripts/virtual_joystick.gd" id="3_joystick"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="MapRoot" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="OtherPlayers" type="Node2D" parent="."]
+
+[node name="Drops" type="Node2D" parent="."]
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(360, 580)
+
+[node name="TargetPointer" type="Label" parent="."]
+visible = false
+z_index = 20
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+theme_override_colors/font_color = Color(1, 0.88, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 22
+text = "▼"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TopLeftPanel" type="PanelContainer" parent="HUD"]
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 340.0
+offset_bottom = 152.0
+
+[node name="Margin" type="MarginContainer" parent="HUD/TopLeftPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="HBox" type="HBoxContainer" parent="HUD/TopLeftPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AvatarBox" type="ColorRect" parent="HUD/TopLeftPanel/Margin/HBox"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.24, 0.68, 0.95, 1)
+
+[node name="VBox" type="VBoxContainer" parent="HUD/TopLeftPanel/Margin/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 5
+
+[node name="InfoLabel" type="Label" parent="HUD/TopLeftPanel/Margin/HBox/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Chiến Binh | Lv.1 | Vàng: 50"
+
+[node name="HPBar" type="ProgressBar" parent="HUD/TopLeftPanel/Margin/HBox/VBox"]
+custom_minimum_size = Vector2(230, 20)
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="HPLabel" type="Label" parent="HUD/TopLeftPanel/Margin/HBox/VBox/HPBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 13
+text = "HP: 120 / 120"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MPBar" type="ProgressBar" parent="HUD/TopLeftPanel/Margin/HBox/VBox"]
+custom_minimum_size = Vector2(230, 18)
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="MPLabel" type="Label" parent="HUD/TopLeftPanel/Margin/HBox/VBox/MPBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 12
+text = "KI: 60 / 60"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EXPBar" type="ProgressBar" parent="HUD/TopLeftPanel/Margin/HBox/VBox"]
+custom_minimum_size = Vector2(230, 16)
+layout_mode = 2
+value = 0.0
+show_percentage = false
+
+[node name="EXPLabel" type="Label" parent="HUD/TopLeftPanel/Margin/HBox/VBox/EXPBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 12
+text = "EXP: 0 / 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MapBanner" type="PanelContainer" parent="HUD"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -160.0
+offset_top = 14.0
+offset_right = 160.0
+offset_bottom = 52.0
+grow_horizontal = 2
+
+[node name="MapLabel" type="Label" parent="HUD/MapBanner"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "Map: Làng Khởi Đầu"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TargetBanner" type="Button" parent="HUD"]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -180.0
+offset_top = 58.0
+offset_right = 180.0
+offset_bottom = 94.0
+grow_horizontal = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.9, 0.35, 1)
+theme_override_font_sizes/font_size = 14
+text = "🎯 Mục tiêu"
+
+[node name="QuestPanel" type="PanelContainer" parent="HUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -330.0
+offset_top = 14.0
+offset_right = -14.0
+offset_bottom = 132.0
+grow_horizontal = 0
+
+[node name="Margin" type="MarginContainer" parent="HUD/QuestPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="HUD/QuestPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="HUD/QuestPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.3, 1)
+theme_override_font_sizes/font_size = 14
+text = "NHIỆM VỤ"
+
+[node name="QuestDesc" type="Label" parent="HUD/QuestPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Gặp Trưởng Lão ở bên trái để nhận nhiệm vụ!"
+autowrap_mode = 3
+
+[node name="BottomBar" type="PanelContainer" parent="HUD"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -310.0
+offset_top = -64.0
+offset_right = 310.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HBox" type="HBoxContainer" parent="HUD/BottomBar"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="BtnAttack" type="Button" parent="HUD/BottomBar/HBox"]
+layout_mode = 2
+focus_mode = 0
+text = "[J] Chém"
+
+[node name="BtnSkill" type="Button" parent="HUD/BottomBar/HBox"]
+layout_mode = 2
+focus_mode = 0
+text = "[K] Tuyệt kỹ"
+
+[node name="BtnHeal" type="Button" parent="HUD/BottomBar/HBox"]
+layout_mode = 2
+focus_mode = 0
+text = "[1] Bình HP"
+
+[node name="BtnBag" type="Button" parent="HUD/BottomBar/HBox"]
+layout_mode = 2
+focus_mode = 0
+text = "[B] Hành trang"
+
+[node name="BtnChar" type="Button" parent="HUD/BottomBar/HBox"]
+layout_mode = 2
+focus_mode = 0
+text = "[C] Nhân vật"
+
+[node name="LeftMenuBtn" type="Button" parent="HUD"]
+offset_left = 14.0
+offset_top = 160.0
+offset_right = 154.0
+offset_bottom = 196.0
+focus_mode = 0
+text = "☰ Chức năng"
+
+[node name="BtnPKFlag" type="Button" parent="HUD"]
+offset_left = 162.0
+offset_top = 160.0
+offset_right = 296.0
+offset_bottom = 196.0
+focus_mode = 0
+text = "🏳 Hòa bình"
+
+[node name="LeftDrawerPanel" type="PanelContainer" parent="HUD"]
+visible = false
+offset_left = 14.0
+offset_top = 202.0
+offset_right = 186.0
+offset_bottom = 414.0
+
+[node name="Margin" type="MarginContainer" parent="HUD/LeftDrawerPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="HUD/LeftDrawerPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BtnDrawerBag" type="Button" parent="HUD/LeftDrawerPanel/Margin/VBox"]
+layout_mode = 2
+text = "Hành trang"
+
+[node name="BtnDrawerChar" type="Button" parent="HUD/LeftDrawerPanel/Margin/VBox"]
+layout_mode = 2
+text = "Nhân vật"
+
+[node name="BtnDrawerQuest" type="Button" parent="HUD/LeftDrawerPanel/Margin/VBox"]
+layout_mode = 2
+text = "Nhiệm vụ"
+
+[node name="BtnDrawerMap" type="Button" parent="HUD/LeftDrawerPanel/Margin/VBox"]
+layout_mode = 2
+text = "Bản đồ"
+
+[node name="BtnDrawerSettings" type="Button" parent="HUD/LeftDrawerPanel/Margin/VBox"]
+layout_mode = 2
+text = "Cài đặt"
+
+[node name="MobileControls" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VirtualJoystick" type="Control" parent="HUD/MobileControls"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -200.0
+offset_right = 198.0
+offset_bottom = -30.0
+grow_vertical = 0
+script = ExtResource("3_joystick")
+
+[node name="BtnMobAttack" type="Button" parent="HUD/MobileControls"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -132.0
+offset_top = -132.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
+theme_override_font_sizes/font_size = 18
+text = "⚔
+Chém"
+
+[node name="BtnMobHeal" type="Button" parent="HUD/MobileControls"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -214.0
+offset_top = -94.0
+offset_right = -142.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
+theme_override_font_sizes/font_size = 15
+text = "+ HP"
+
+[node name="BtnMobTarget" type="Button" parent="HUD/MobileControls"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -214.0
+offset_top = -172.0
+offset_right = -142.0
+offset_bottom = -102.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
+theme_override_font_sizes/font_size = 14
+text = "⇄
+Đổi"
+
+[node name="BtnMobSkill" type="Button" parent="HUD/MobileControls"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -132.0
+offset_top = -214.0
+offset_right = -24.0
+offset_bottom = -142.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
+theme_override_font_sizes/font_size = 15
+text = "⚡ Tuyệt kỹ"
+
+[node name="MapPanel" type="PanelContainer" parent="HUD"]
+visible = false
+offset_left = 460.0
+offset_top = 180.0
+offset_right = 820.0
+offset_bottom = 420.0
+
+[node name="Margin" type="MarginContainer" parent="HUD/MapPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="HUD/MapPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="HUD/MapPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="HUD/MapPanel/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "BẢN ĐỒ THẾ GIỚI"
+
+[node name="CloseBtn" type="Button" parent="HUD/MapPanel/Margin/VBox/Header"]
+layout_mode = 2
+text = "X"
+
+[node name="BtnMap1" type="Button" parent="HUD/MapPanel/Margin/VBox"]
+layout_mode = 2
+text = "1. Làng Khởi Đầu (Dịch chuyển)"
+
+[node name="BtnMap2" type="Button" parent="HUD/MapPanel/Margin/VBox"]
+layout_mode = 2
+text = "2. Hang Bóng Tối (Dịch chuyển)"
+
+[node name="SettingsPanel" type="PanelContainer" parent="HUD"]
+visible = false
+offset_left = 460.0
+offset_top = 180.0
+offset_right = 820.0
+offset_bottom = 440.0
+
+[node name="Margin" type="MarginContainer" parent="HUD/SettingsPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="HUD/SettingsPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="HUD/SettingsPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="HUD/SettingsPanel/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "CÀI ĐẶT"
+
+[node name="CloseBtn" type="Button" parent="HUD/SettingsPanel/Margin/VBox/Header"]
+layout_mode = 2
+text = "X"
+
+[node name="ToggleMobileCheck" type="CheckButton" parent="HUD/SettingsPanel/Margin/VBox"]
+layout_mode = 2
+button_pressed = true
+text = "Hiện nút điều khiển Mobile"
+
+[node name="BtnReselectChar" type="Button" parent="HUD/SettingsPanel/Margin/VBox"]
+layout_mode = 2
+text = "Đổi nhân vật khác"
+
+[node name="BtnRestartGame" type="Button" parent="HUD/SettingsPanel/Margin/VBox"]
+layout_mode = 2
+text = "Chơi lại từ đầu"
+
+[node name="InventoryPanel" type="PanelContainer" parent="HUD"]
+visible = false
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 434.0
+offset_bottom = 708.0
+
+[node name="Margin" type="MarginContainer" parent="HUD/InventoryPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="HUD/InventoryPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="HUD/InventoryPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AvatarFrame" type="PanelContainer" parent="HUD/InventoryPanel/Margin/VBox/Header"]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+
+[node name="AvatarAnchor" type="Control" parent="HUD/InventoryPanel/Margin/VBox/Header/AvatarFrame"]
+layout_mode = 2
+
+[node name="HeaderStats" type="Label" parent="HUD/InventoryPanel/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.95, 0.72, 1)
+theme_override_font_sizes/font_size = 12
+text = "HP: 140 / 140 | KI: 50 / 50
+Sức đánh: 22 | Giáp: 4, Chí mạng: 5%"
+
+[node name="CloseBtn" type="Button" parent="HUD/InventoryPanel/Margin/VBox/Header"]
+custom_minimum_size = Vector2(34, 34)
+layout_mode = 2
+size_flags_vertical = 0
+focus_mode = 0
+text = "X"
+
+[node name="TabRow" type="HBoxContainer" parent="HUD/InventoryPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TabQuest" type="Button" parent="HUD/InventoryPanel/Margin/VBox/TabRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 12
+text = "Nhiệm vụ"
+
+[node name="TabBag" type="Button" parent="HUD/InventoryPanel/Margin/VBox/TabRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 12
+text = "Hành trang"
+
+[node name="TabSkill" type="Button" parent="HUD/InventoryPanel/Margin/VBox/TabRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 12
+text = "Kỹ năng"
+
+[node name="TabClan" type="Button" parent="HUD/InventoryPanel/Margin/VBox/TabRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 12
+text = "Bang hội"
+
+[node name="TabFunc" type="Button" parent="HUD/InventoryPanel/Margin/VBox/TabRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 12
+text = "Chức năng"
+
+[node name="EquipStage" type="HBoxContainer" parent="HUD/InventoryPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="LeftSlots" type="VBoxContainer" parent="HUD/InventoryPanel/Margin/VBox/EquipStage"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="BtnEquipArmor" type="Button" parent="HUD/InventoryPanel/Margin/VBox/EquipStage/LeftSlots"]
+custom_minimum_size = Vector2(56, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "Áo"
+
+[node name="BtnEquipWeapon" type="Button" parent="HUD/InventoryPanel/Margin/VBox/EquipStage/LeftSlots"]
+custom_minimum_size = Vector2(56, 46)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "Vũ khí"
+
+[node name="BtnSlotGlove" type="Button" parent="HUD/InventoryPanel/Margin/VBox/EquipStage/LeftSlots"]
+custom_minimum_size = Vector2(56, 46)
+layout_mode = 2
+disabled = true
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "Găng"
+
+[node name="BtnSlotBoot" type="Button" parent="HUD/InventoryPanel/Margin/VBox/EquipStage/LeftSlots"]
+custom_minimum_size = Vector2(56, 46)
+layout_mode = 2
+disabled = true
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "Giày"
+
+[node name="CenterStage" type="VBoxContainer" parent="HUD/InventoryPanel/Margin/VBox/EquipStage"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="PreviewBox" type="PanelContainer" parent="HUD/InventoryPanel/Margin/VBox/EquipStage/CenterStage"]
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 2
+
+[node name="PreviewAnchor" type="Control" parent="HUD/InventoryPanel/Margin/VBox/EquipStage/CenterStage/PreviewBox"]
+layout_mode = 2
+
+[node name="BonusLabel" type="Label" parent="HUD/InventoryPanel/Margin/VBox/EquipStage/CenterStage"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.25, 1)
+theme_override_font_sizes/font_size = 11
+text = "HP+0, ATK+0, DEF+0
+Chí mạng: 5% | SM: 1200"
+horizontal_alignment = 1
+
+[node name="RightSlots" type="VBoxContainer" parent="HUD/InventoryPanel/Margin/VBox/EquipStage"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="BtnSlotSkin" type="Button" parent="HUD/InventoryPanel/Margin/VBox/EquipStage/RightSlots"]
+custom_minimum_size = Vector2(56, 46)
+layout_mode = 2
+disabled = true
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "Cải trang"
+
+[node name="BtnSlotMount" type="Button" parent="HUD/InventoryPanel/Margin/VBox/EquipStage/RightSlots"]
+custom_minimum_size = Vector2(56, 46)
+layout_mode = 2
+disabled = true
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "Thú cưỡi"
+
+[node name="BtnSlotPet" type="Button" parent="HUD/InventoryPanel/Margin/VBox/EquipStage/RightSlots"]
+custom_minimum_size = Vector2(56, 46)
+layout_mode = 2
+disabled = true
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "Linh thú"
+
+[node name="BtnSlotRadar" type="Button" parent="HUD/InventoryPanel/Margin/VBox/EquipStage/RightSlots"]
+custom_minimum_size = Vector2(56, 46)
+layout_mode = 2
+disabled = true
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "Rađa"
+
+[node name="Scroll" type="ScrollContainer" parent="HUD/InventoryPanel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 210)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ItemGrid" type="GridContainer" parent="HUD/InventoryPanel/Margin/VBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 5
+
+[node name="DetailBox" type="PanelContainer" parent="HUD/InventoryPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="HUD/InventoryPanel/Margin/VBox/DetailBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 6
+
+[node name="HBox" type="HBoxContainer" parent="HUD/InventoryPanel/Margin/VBox/DetailBox/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TextVBox" type="VBoxContainer" parent="HUD/InventoryPanel/Margin/VBox/DetailBox/Margin/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="DetailName" type="Label" parent="HUD/InventoryPanel/Margin/VBox/DetailBox/Margin/HBox/TextVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.45, 1)
+theme_override_font_sizes/font_size = 13
+text = "Chọn một ô vật phẩm"
+
+[node name="DetailDesc" type="Label" parent="HUD/InventoryPanel/Margin/VBox/DetailBox/Margin/HBox/TextVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Bấm 1 lần xem, bấm lần nữa hoặc Dùng/Mặc."
+autowrap_mode = 3
+
+[node name="UseBtn" type="Button" parent="HUD/InventoryPanel/Margin/VBox/DetailBox/Margin/HBox"]
+custom_minimum_size = Vector2(88, 38)
+layout_mode = 2
+size_flags_vertical = 4
+disabled = true
+focus_mode = 0
+text = "Dùng / Mặc"
+
+[node name="FooterBar" type="HBoxContainer" parent="HUD/InventoryPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="GoldLabel" type="Label" parent="HUD/InventoryPanel/Margin/VBox/FooterBar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.25, 1)
+theme_override_font_sizes/font_size = 13
+text = "🟡 Vàng: 50"
+
+[node name="GemLabel" type="Label" parent="HUD/InventoryPanel/Margin/VBox/FooterBar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "💎 Ngọc: 0"
+
+[node name="CharacterPanel" type="PanelContainer" parent="HUD"]
+visible = false
+offset_left = 40.0
+offset_top = 140.0
+offset_right = 430.0
+offset_bottom = 560.0
+
+[node name="Margin" type="MarginContainer" parent="HUD/CharacterPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="HUD/CharacterPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="HUD/CharacterPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="HUD/CharacterPanel/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.88, 0.35, 1)
+theme_override_font_sizes/font_size = 18
+text = "TIỀM NĂNG & NÂNG CẤP"
+
+[node name="CloseBtn" type="Button" parent="HUD/CharacterPanel/Margin/VBox/Header"]
+layout_mode = 2
+focus_mode = 0
+text = "X"
+
+[node name="StatsLabel" type="Label" parent="HUD/CharacterPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Chỉ số..."
+
+[node name="StatUpgradeBox" type="VBoxContainer" parent="HUD/CharacterPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="EquipLabel" type="Label" parent="HUD/CharacterPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "Trang bị..."
+
+[node name="EquipUpgradeBox" type="HBoxContainer" parent="HUD/CharacterPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BtnUpWeapon" type="Button" parent="HUD/CharacterPanel/Margin/VBox/EquipUpgradeBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 12
+text = "⚒ Nâng Vũ khí"
+
+[node name="BtnUpArmor" type="Button" parent="HUD/CharacterPanel/Margin/VBox/EquipUpgradeBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_override_font_sizes/font_size = 12
+text = "⚒ Nâng Áo giáp"
+
+[node name="TradePanel" type="PanelContainer" parent="HUD"]
+visible = false
+offset_left = 430.0
+offset_top = 180.0
+offset_right = 850.0
+offset_bottom = 470.0
+
+[node name="Margin" type="MarginContainer" parent="HUD/TradePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="HUD/TradePanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="HUD/TradePanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="HUD/TradePanel/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.55, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 17
+text = "GIAO DỊCH"
+
+[node name="CloseBtn" type="Button" parent="HUD/TradePanel/Margin/VBox/Header"]
+layout_mode = 2
+focus_mode = 0
+text = "X"
+
+[node name="TradeInfo" type="Label" parent="HUD/TradePanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 13
+text = "Đang giao dịch..."
+autowrap_mode = 3
+
+[node name="OfferRow" type="HBoxContainer" parent="HUD/TradePanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BtnOfferGold" type="Button" parent="HUD/TradePanel/Margin/VBox/OfferRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Đổi 30 Vàng → 1 Đá Nâng Cấp"
+
+[node name="BtnOfferPotion" type="Button" parent="HUD/TradePanel/Margin/VBox/OfferRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Đổi 1 Bình HP → 45 Vàng"
+
+[node name="FlagPanel" type="PanelContainer" parent="HUD"]
+visible = false
+offset_left = 162.0
+offset_top = 202.0
+offset_right = 380.0
+offset_bottom = 456.0
+
+[node name="Margin" type="MarginContainer" parent="HUD/FlagPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="HUD/FlagPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="HBoxContainer" parent="HUD/FlagPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="HUD/FlagPanel/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.88, 0.35, 1)
+text = "CHỌN MÀU CỜ PK"
+
+[node name="CloseBtn" type="Button" parent="HUD/FlagPanel/Margin/VBox/Header"]
+layout_mode = 2
+focus_mode = 0
+text = "X"
+
+[node name="FlagList" type="VBoxContainer" parent="HUD/FlagPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="PlayerInteractPanel" type="PanelContainer" parent="HUD"]
+visible = false
+offset_left = 470.0
+offset_top = 180.0
+offset_right = 810.0
+offset_bottom = 440.0
+
+[node name="Margin" type="MarginContainer" parent="HUD/PlayerInteractPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="HUD/PlayerInteractPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="HUD/PlayerInteractPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="HUD/PlayerInteractPanel/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.55, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "NGƯỜI CHƠI"
+
+[node name="CloseBtn" type="Button" parent="HUD/PlayerInteractPanel/Margin/VBox/Header"]
+layout_mode = 2
+focus_mode = 0
+text = "X"
+
+[node name="InfoLabel" type="Label" parent="HUD/PlayerInteractPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Thông tin người chơi..."
+autowrap_mode = 3
+
+[node name="BtnInteractTrade" type="Button" parent="HUD/PlayerInteractPanel/Margin/VBox"]
+layout_mode = 2
+focus_mode = 0
+text = "🤝 Giao dịch vật phẩm"
+
+[node name="BtnInteractPK" type="Button" parent="HUD/PlayerInteractPanel/Margin/VBox"]
+layout_mode = 2
+focus_mode = 0
+text = "⚔ PK / Thách đấu"
+
+[node name="BtnInteractSocial" type="Button" parent="HUD/PlayerInteractPanel/Margin/VBox"]
+layout_mode = 2
+focus_mode = 0
+text = "💬 Giao lưu / Kết bạn"
+
+[node name="BtnInteractClan" type="Button" parent="HUD/PlayerInteractPanel/Margin/VBox"]
+layout_mode = 2
+focus_mode = 0
+text = "🛡 Mời vào Bang hội / CLB"
+
+[node name="NPCDialogPanel" type="PanelContainer" parent="HUD"]
+visible = false
+offset_left = 340.0
+offset_top = 420.0
+offset_right = 940.0
+offset_bottom = 620.0
+
+[node name="Margin" type="MarginContainer" parent="HUD/NPCDialogPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="HUD/NPCDialogPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SpeakerLabel" type="Label" parent="HUD/NPCDialogPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_font_sizes/font_size = 16
+text = "Trưởng Lão"
+
+[node name="DialogText" type="Label" parent="HUD/NPCDialogPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Nội dung..."
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="HUD/NPCDialogPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="ActionBtn" type="Button" parent="HUD/NPCDialogPanel/Margin/VBox/Buttons"]
+layout_mode = 2
+text = "Nhận nhiệm vụ"
+
+[node name="CloseBtn" type="Button" parent="HUD/NPCDialogPanel/Margin/VBox/Buttons"]
+layout_mode = 2
+text = "Đóng"
+
+[node name="GameOverPanel" type="CenterContainer" parent="HUD"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Box" type="PanelContainer" parent="HUD/GameOverPanel"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HUD/GameOverPanel/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "  BẠN ĐÃ HY SINH! Nhấn [R] để hồi sinh  "

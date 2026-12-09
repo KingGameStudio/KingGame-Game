@@ -1,0 +1,139 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/portal.tscn" id="1_portal"]
+[ext_resource type="Texture2D" path="res://assets/sprites/maps/bg2/bg.png" id="2_bg2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(2200, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat"]
+size = Vector2(240, 22)
+
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_obs1"]
+size = Vector2(70, 80)
+
+[node name="Map2" type="Node2D"]
+
+[node name="WorldVisuals" type="Node2D" parent="."]
+
+[node name="Sky" type="ColorRect" parent="WorldVisuals"]
+offset_right = 2200.0
+offset_bottom = 620.0
+mouse_filter = 2
+color = Color(0.11, 0.06, 0.16, 1)
+
+[node name="BGLeft" type="TextureRect" parent="WorldVisuals"]
+modulate = Color(0.72, 0.65, 0.9, 1)
+offset_right = 1100.0
+offset_bottom = 632.0
+mouse_filter = 2
+texture = ExtResource("2_bg2")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="BGRight" type="TextureRect" parent="WorldVisuals"]
+modulate = Color(0.72, 0.65, 0.9, 1)
+offset_left = 1100.0
+offset_right = 2200.0
+offset_bottom = 632.0
+mouse_filter = 2
+texture = ExtResource("2_bg2")
+expand_mode = 1
+stretch_mode = 6
+flip_h = true
+
+[node name="GroundVisual" type="ColorRect" parent="WorldVisuals"]
+offset_top = 620.0
+offset_right = 2200.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.22, 0.16, 0.26, 1)
+
+[node name="StoneTop" type="ColorRect" parent="WorldVisuals"]
+offset_top = 620.0
+offset_right = 2200.0
+offset_bottom = 632.0
+mouse_filter = 2
+color = Color(0.42, 0.28, 0.5, 1)
+
+[node name="GroundBody" type="StaticBody2D" parent="."]
+position = Vector2(1100, 670)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundBody"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="Platform1" type="StaticBody2D" parent="."]
+position = Vector2(620, 500)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Visual" type="ColorRect" parent="Platform1"]
+offset_left = -120.0
+offset_top = -11.0
+offset_right = 120.0
+offset_bottom = 11.0
+color = Color(0.36, 0.24, 0.44, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform1"]
+shape = SubResource("RectangleShape2D_plat")
+
+[node name="Platform2" type="StaticBody2D" parent="."]
+position = Vector2(1100, 420)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Visual" type="ColorRect" parent="Platform2"]
+offset_left = -120.0
+offset_top = -11.0
+offset_right = 120.0
+offset_bottom = 11.0
+color = Color(0.36, 0.24, 0.44, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform2"]
+shape = SubResource("RectangleShape2D_plat")
+
+[node name="Platform3" type="StaticBody2D" parent="."]
+position = Vector2(1580, 490)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Visual" type="ColorRect" parent="Platform3"]
+offset_left = -120.0
+offset_top = -11.0
+offset_right = 120.0
+offset_bottom = 11.0
+color = Color(0.36, 0.24, 0.44, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform3"]
+shape = SubResource("RectangleShape2D_plat")
+
+[node name="Portal" parent="." instance=ExtResource("1_portal")]
+position = Vector2(90, 574)
+target_map = "map_1"
+spawn_x = 2020.0
+prompt_text = "Về Làng Khởi Đầu"
+
+[node name="PortalNext" parent="." instance=ExtResource("1_portal")]
+position = Vector2(2110, 574)
+target_map = "map_3"
+spawn_x = 170.0
+prompt_text = "Sang Rừng Xanh Cổ Thụ"
+
+
+[node name="Obstacle1" type="StaticBody2D" parent="."]
+position = Vector2(860, 580)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Visual" type="ColorRect" parent="Obstacle1"]
+offset_left = -35
+offset_top = -40
+offset_right = 35
+offset_bottom = 40
+color = Color(0.28, 0.2, 0.36, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Obstacle1"]
+shape = SubResource("RectangleShape2D_obs1")

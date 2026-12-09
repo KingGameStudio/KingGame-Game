@@ -1,0 +1,214 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="1_npc"]
+[ext_resource type="PackedScene" path="res://scenes/portal.tscn" id="2_portal"]
+[ext_resource type="Script" path="res://scripts/home_object.gd" id="3_home_obj"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/chest.png" id="4_chest"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(2200, 100)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_obj"]
+radius = 52.0
+
+[node name="MapHome" type="Node2D"]
+
+[node name="WorldVisuals" type="Node2D" parent="."]
+
+[node name="BackWall" type="ColorRect" parent="WorldVisuals"]
+offset_right = 2200.0
+offset_bottom = 620.0
+mouse_filter = 2
+color = Color(0.18, 0.13, 0.1, 1)
+
+[node name="WallTrim" type="ColorRect" parent="WorldVisuals"]
+offset_top = 180.0
+offset_right = 2200.0
+offset_bottom = 200.0
+mouse_filter = 2
+color = Color(0.32, 0.22, 0.14, 1)
+
+[node name="Window1" type="ColorRect" parent="WorldVisuals"]
+offset_left = 340.0
+offset_top = 260.0
+offset_right = 480.0
+offset_bottom = 380.0
+mouse_filter = 2
+color = Color(0.36, 0.56, 0.78, 0.75)
+
+[node name="Window2" type="ColorRect" parent="WorldVisuals"]
+offset_left = 1280.0
+offset_top = 260.0
+offset_right = 1420.0
+offset_bottom = 380.0
+mouse_filter = 2
+color = Color(0.36, 0.56, 0.78, 0.75)
+
+[node name="Rug" type="ColorRect" parent="WorldVisuals"]
+offset_left = 440.0
+offset_top = 614.0
+offset_right = 1220.0
+offset_bottom = 622.0
+mouse_filter = 2
+color = Color(0.68, 0.2, 0.22, 1)
+
+[node name="GroundVisual" type="ColorRect" parent="WorldVisuals"]
+offset_top = 620.0
+offset_right = 2200.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.32, 0.22, 0.14, 1)
+
+[node name="FloorTop" type="ColorRect" parent="WorldVisuals"]
+offset_top = 620.0
+offset_right = 2200.0
+offset_bottom = 632.0
+mouse_filter = 2
+color = Color(0.52, 0.36, 0.22, 1)
+
+[node name="GroundBody" type="StaticBody2D" parent="."]
+position = Vector2(1100, 670)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundBody"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="NPC" parent="." instance=ExtResource("1_npc")]
+position = Vector2(240, 598)
+npc_name = "Quản Gia"
+npc_role = "elder"
+
+[node name="StorageChest" type="Area2D" parent="."]
+position = Vector2(540, 596)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("3_home_obj")
+home_role = "chest"
+title_text = "Rương Đồ"
+
+[node name="Sprite2D" type="Sprite2D" parent="StorageChest"]
+texture_filter = 1
+position = Vector2(0, -10)
+scale = Vector2(1.8, 1.8)
+texture = ExtResource("4_chest")
+hframes = 5
+
+[node name="TitleLabel" type="Label" parent="StorageChest"]
+offset_left = -65.0
+offset_top = -62.0
+offset_right = 65.0
+offset_bottom = -42.0
+theme_override_colors/font_color = Color(1, 0.88, 0.35, 1)
+theme_override_font_sizes/font_size = 13
+text = "Rương Đồ"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="StorageChest"]
+visible = false
+offset_left = -75.0
+offset_top = 24.0
+offset_right = 75.0
+offset_bottom = 44.0
+theme_override_font_sizes/font_size = 12
+text = "[E] Mở Rương"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StorageChest"]
+shape = SubResource("CircleShape2D_obj")
+
+[node name="Campfire" type="Area2D" parent="."]
+position = Vector2(840, 596)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("3_home_obj")
+home_role = "campfire"
+title_text = "Trại Lửa Gà Quay"
+
+[node name="Logs" type="Polygon2D" parent="Campfire"]
+color = Color(0.42, 0.25, 0.12, 1)
+polygon = PackedVector2Array(-24, 20, 24, 20, 18, 10, -18, 10)
+
+[node name="Flame" type="Polygon2D" parent="Campfire"]
+color = Color(1, 0.48, 0.12, 0.95)
+polygon = PackedVector2Array(-14, 12, 0, -14, 14, 12)
+
+[node name="SpitPole" type="ColorRect" parent="Campfire"]
+offset_left = -22.0
+offset_top = -24.0
+offset_right = 22.0
+offset_bottom = -20.0
+color = Color(0.65, 0.65, 0.7, 1)
+
+[node name="Chicken" type="Polygon2D" parent="Campfire"]
+position = Vector2(0, -24)
+color = Color(0.92, 0.62, 0.24, 1)
+polygon = PackedVector2Array(-12, -6, 8, -8, 14, 0, 8, 8, -12, 6)
+
+[node name="TitleLabel" type="Label" parent="Campfire"]
+offset_left = -75.0
+offset_top = -64.0
+offset_right = 75.0
+offset_bottom = -44.0
+theme_override_colors/font_color = Color(1, 0.68, 0.28, 1)
+theme_override_font_sizes/font_size = 13
+text = "Trại Lửa Gà Quay"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="Campfire"]
+visible = false
+offset_left = -80.0
+offset_top = 24.0
+offset_right = 80.0
+offset_bottom = 44.0
+theme_override_font_sizes/font_size = 12
+text = "[E] Ăn Gà Quay"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Campfire"]
+shape = SubResource("CircleShape2D_obj")
+
+[node name="HerbGarden" type="Area2D" parent="."]
+position = Vector2(1140, 596)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("3_home_obj")
+home_role = "herb"
+title_text = "Vườn Linh Chi"
+
+[node name="Pot" type="Polygon2D" parent="HerbGarden"]
+color = Color(0.48, 0.28, 0.18, 1)
+polygon = PackedVector2Array(-20, 22, 20, 22, 24, 4, -24, 4)
+
+[node name="Plant" type="Polygon2D" parent="HerbGarden"]
+color = Color(0.28, 0.88, 0.56, 1)
+polygon = PackedVector2Array(-18, 4, -8, -18, 0, -6, 8, -22, 18, 4)
+
+[node name="TitleLabel" type="Label" parent="HerbGarden"]
+offset_left = -70.0
+offset_top = -62.0
+offset_right = 70.0
+offset_bottom = -42.0
+theme_override_colors/font_color = Color(0.45, 1, 0.72, 1)
+theme_override_font_sizes/font_size = 13
+text = "Vườn Linh Chi"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="HerbGarden"]
+visible = false
+offset_left = -80.0
+offset_top = 24.0
+offset_right = 80.0
+offset_bottom = 44.0
+theme_override_font_sizes/font_size = 12
+text = "[E] Thu hoạch"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HerbGarden"]
+shape = SubResource("CircleShape2D_obj")
+
+[node name="Portal" parent="." instance=ExtResource("2_portal")]
+position = Vector2(2110, 574)
+target_map = "map_yard"
+spawn_x = 170.0
+prompt_text = "Ra Sân Tập Trước Nhà"

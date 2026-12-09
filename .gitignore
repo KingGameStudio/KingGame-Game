@@ -1,0 +1,17 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+export_presets.cfg
+*.translation
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+
+# Backend (if added later under server/)
+server/node_modules/
+server/*.db
+server/*.sqlite
+server/.env

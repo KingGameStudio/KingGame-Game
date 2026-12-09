@@ -1,0 +1,70 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/character_select.gd" id="1_cs"]
+
+[node name="CharacterSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cs")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.11, 0.17, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainVBox" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Title" type="Label" parent="Center/MainVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.35, 1)
+theme_override_font_sizes/font_size = 32
+text = "CHỌN NHÂN VẬT"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Center/MainVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.85, 0.95, 1)
+theme_override_font_sizes/font_size = 15
+text = "Chọn 1 trong 4 nhân vật để bắt đầu hành trình"
+horizontal_alignment = 1
+
+[node name="CardsHBox" type="HBoxContainer" parent="Center/MainVBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="BottomControls" type="HBoxContainer" parent="Center/MainVBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="NameInput" type="LineEdit" parent="Center/MainVBox/BottomControls"]
+custom_minimum_size = Vector2(260, 44)
+layout_mode = 2
+placeholder_text = "Nhập tên nhân vật..."
+max_length = 16
+
+[node name="StartBtn" type="Button" parent="Center/MainVBox/BottomControls"]
+custom_minimum_size = Vector2(200, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "BẮT ĐẦU CHƠI"

@@ -1,0 +1,61 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/campfire.gd" id="1_script"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_col"]
+radius = 40.0
+
+[node name="Campfire" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_col")
+
+[node name="CampfireVisual" type="Node2D" parent="."]
+
+[node name="Logs" type="ColorRect" parent="CampfireVisual"]
+offset_left = -20.0
+offset_top = 2.0
+offset_right = 20.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(0.35, 0.22, 0.10, 1)
+
+[node name="FlameRect" type="ColorRect" parent="."]
+offset_left = -12.0
+offset_top = -28.0
+offset_right = 12.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(1.0, 0.55, 0.1, 0.85)
+
+[node name="GlowCircle" type="ColorRect" parent="CampfireVisual"]
+offset_left = -18.0
+offset_top = -18.0
+offset_right = 18.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(1.0, 0.65, 0.1, 0.22)
+
+[node name="ChickenLabel" type="Label" parent="."]
+offset_left = -18.0
+offset_top = -48.0
+offset_right = 18.0
+offset_bottom = -30.0
+mouse_filter = 2
+text = "🍗"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="."]
+offset_left = -60.0
+offset_top = -68.0
+offset_right = 60.0
+offset_bottom = -50.0
+mouse_filter = 2
+text = "[E] An Ga Nuong"
+horizontal_alignment = 1
+vertical_alignment = 1
+visible = false

@@ -1,0 +1,118 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/npc.tscn" id="1_npc"]
+[ext_resource type="PackedScene" path="res://scenes/portal.tscn" id="2_portal"]
+[ext_resource type="Texture2D" path="res://assets/sprites/maps/bg1/bg.png" id="3_bg1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(2200, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat"]
+size = Vector2(220, 20)
+
+[node name="Map1" type="Node2D"]
+
+[node name="WorldVisuals" type="Node2D" parent="."]
+
+[node name="Sky" type="ColorRect" parent="WorldVisuals"]
+offset_right = 2200.0
+offset_bottom = 620.0
+mouse_filter = 2
+color = Color(0.11, 0.19, 0.29, 1)
+
+[node name="BGLeft" type="TextureRect" parent="WorldVisuals"]
+offset_right = 1100.0
+offset_bottom = 632.0
+mouse_filter = 2
+texture = ExtResource("3_bg1")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="BGRight" type="TextureRect" parent="WorldVisuals"]
+offset_left = 1100.0
+offset_right = 2200.0
+offset_bottom = 632.0
+mouse_filter = 2
+texture = ExtResource("3_bg1")
+expand_mode = 1
+stretch_mode = 6
+flip_h = true
+
+[node name="GroundVisual" type="ColorRect" parent="WorldVisuals"]
+offset_top = 620.0
+offset_right = 2200.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.24, 0.44, 0.22, 1)
+
+[node name="GrassTop" type="ColorRect" parent="WorldVisuals"]
+offset_top = 620.0
+offset_right = 2200.0
+offset_bottom = 632.0
+mouse_filter = 2
+color = Color(0.36, 0.65, 0.3, 1)
+
+[node name="GroundBody" type="StaticBody2D" parent="."]
+position = Vector2(1100, 670)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundBody"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="Platform1" type="StaticBody2D" parent="."]
+position = Vector2(720, 490)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Visual" type="ColorRect" parent="Platform1"]
+offset_left = -110.0
+offset_top = -10.0
+offset_right = 110.0
+offset_bottom = 10.0
+color = Color(0.45, 0.33, 0.22, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform1"]
+shape = SubResource("RectangleShape2D_plat")
+
+[node name="Platform2" type="StaticBody2D" parent="."]
+position = Vector2(1240, 430)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Visual" type="ColorRect" parent="Platform2"]
+offset_left = -110.0
+offset_top = -10.0
+offset_right = 110.0
+offset_bottom = 10.0
+color = Color(0.45, 0.33, 0.22, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform2"]
+shape = SubResource("RectangleShape2D_plat")
+
+[node name="NPC" parent="." instance=ExtResource("1_npc")]
+position = Vector2(220, 598)
+
+[node name="NPCMerchant" parent="." instance=ExtResource("1_npc")]
+position = Vector2(440, 598)
+npc_name = "Thương Nhân"
+npc_role = "merchant"
+texture_path = "res://assets/sprites/npc/northfolk_dockworker_128x128_idle_south_00.png"
+
+[node name="NPCBlacksmith" parent="." instance=ExtResource("1_npc")]
+position = Vector2(1920, 598)
+npc_name = "Thợ Rèn"
+npc_role = "blacksmith"
+texture_path = "res://assets/sprites/npc/northfolk_gate_guard_128x128_idle_south_00.png"
+
+[node name="PortalHome" parent="." instance=ExtResource("2_portal")]
+position = Vector2(90, 574)
+target_map = "map_yard"
+spawn_x = 1980.0
+prompt_text = "Về Sân Tập / Nhà"
+
+[node name="Portal" parent="." instance=ExtResource("2_portal")]
+position = Vector2(2110, 574)
+target_map = "map_2"
+spawn_x = 170.0
+prompt_text = "Sang Hang Bóng Tối"

@@ -1,0 +1,54 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/chest.gd" id="1_script"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_col"]
+radius = 36.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(44, 36)
+
+[node name="Chest" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_col")
+
+[node name="ChestVisual" type="Node2D" parent="."]
+
+[node name="Body" type="ColorRect" parent="ChestVisual"]
+offset_left = -22.0
+offset_top = -18.0
+offset_right = 22.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(0.52, 0.34, 0.14, 1)
+
+[node name="Lid" type="ColorRect" parent="ChestVisual"]
+offset_left = -22.0
+offset_top = -28.0
+offset_right = 22.0
+offset_bottom = -15.0
+mouse_filter = 2
+color = Color(0.65, 0.42, 0.18, 1)
+
+[node name="Lock" type="ColorRect" parent="ChestVisual"]
+offset_left = -5.0
+offset_top = -6.0
+offset_right = 5.0
+offset_bottom = 4.0
+mouse_filter = 2
+color = Color(0.9, 0.78, 0.2, 1)
+
+[node name="PromptLabel" type="Label" parent="."]
+offset_left = -50.0
+offset_top = -58.0
+offset_right = 50.0
+offset_bottom = -40.0
+mouse_filter = 2
+text = "[E] Mo Ruong"
+horizontal_alignment = 1
+vertical_alignment = 1
+visible = false
